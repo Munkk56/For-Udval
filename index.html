@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Удвалд зориулав 🎻</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ffafcc;
+            --violin-gold: #f4d35e;
+            --dark-mystery: #1a1a2e;
+            --soft-purple: #b392ac;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--dark-mystery);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        #particles-js {
+            position: fixed;
+            width: 100%; height: 100%;
+            z-index: -1;
+        }
+
+        /* Card Styles */
+        .card {
+            display: none;
+            width: 88%;
+            max-width: 420px;
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(20px);
+            padding: 45px 25px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 175, 204, 0.3);
+            text-align: center;
+            box-shadow: 0 0 30px rgba(255, 175, 204, 0.2);
+            position: absolute;
+            opacity: 0;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            z-index: 5;
+        }
+
+        .card.active {
+            display: block;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Goey Mongolian Name Style */
+        .elegant-name-mn {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.8rem;
+            color: var(--primary-pink);
+            margin: 5px 0;
+            text-shadow: 0 0 15px rgba(255, 175, 204, 0.8);
+            letter-spacing: 5px;
+            display: inline-block;
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { text-shadow: 0 0 10px rgba(255, 175, 204, 0.8); transform: scale(1); }
+            50% { text-shadow: 0 0 25px rgba(255, 175, 204, 1); transform: scale(1.05); }
+        }
+
+        #mystery-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
+            cursor: pointer;
+        }
+
+        .envelope-icon {
+            font-size: 110px;
+            filter: drop-shadow(0 0 25px var(--primary-pink));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .school-info { font-size: 0.75rem; letter-spacing: 2px; color: var(--soft-purple); margin-bottom: 30px; }
+        .message { font-size: 0.95rem; line-height: 1.9; font-weight: 300; color: #f0f0f0; margin-bottom: 25px; }
+
+        .btn-container {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .action-btn {
+            background: rgba(255, 175, 204, 0.1);
+            border: 1px solid var(--primary-pink);
+            color: var(--primary-pink);
+            padding: 12px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: 0.4s;
+        }
+
+        .action-btn:hover {
+            background: var(--primary-pink);
+            color: var(--dark-mystery);
+        }
+
+        .footer-text {
+            position: fixed;
+            bottom: 20px;
+            font-size: 0.7rem;
+            color: var(--soft-purple);
+            opacity: 0.6;
+            z-index: 10;
+        }
+
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+        .small-heart {
+            position: fixed;
+            color: var(--primary-pink);
+            z-index: 1;
+            animation: moveUp 4s linear infinite;
+        }
+
+        @keyframes moveUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+    <div id="heart-container"></div>
+
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="mystery-box" onclick="showStep(1)">
+        <div style="font-size: 40px; color: var(--violin-gold);">🎻</div>
+        <div class="envelope-icon">✉️</div>
+        <p style="margin-top: 20px; font-weight: 300; color: var(--primary-pink); letter-spacing: 1px;">Чамд зориулан хийсэн миний бяцхан site</p>
+    </div>
+
+    <div id="card1" class="card">
+        <div style="font-size: 24px; color: var(--violin-gold); margin-bottom: -10px;">♩ ♪ ♫ ♬</div>
+        <div class="elegant-name-mn">Удвал</div>
+        <p class="school-info">9Д анги | Монгол-Оросын хамтарсан сургууль </p>
+        <div class="message">
+             "Хлопья летят наверх... <br>
+            Хийлийн утсанд хайр шингэдэг шиг, <br>
+            чамд хэлж амжаагүй бүхнээ энэ хуудсанд шингээлээ. 
+            Магадгүй чи намайг блок хийсэн байгаа ч, 
+            миний сэтгэл яагаад ч юм чамруу татагдана."
+        </div>
+        <button class="action-btn" onclick="showStep(2)">Үргэлжлүүлж унших ➔</button>
+    </div>
+
+    <div id="card2" class="card">
+        <div style="font-size: 30px; margin-bottom: 15px;">💖</div>
+        <h2 style="color: var(--primary-pink); margin-bottom: 10px; font-family: 'Great Vibes'; font-size: 2.5rem;">Миний одонд...</h2>
+        <div class="message">
+            Би чамайг хийл тоглохыг харахдаа, эсвэл зүгээр л чамайг бодохдоо яг энэ аялгуу шиг амар амгаланг мэдэрдэг. <br><br>
+            Хэдийгээр одоо холбоогүй байгаа ч миний зүрхэнд чи хамгийн нандин хэвээрээ байна. 🌸
+        </div>
+        
+        <div class="btn-container">
+            <button class="action-btn" style="border-color: var(--soft-purple); color: var(--soft-purple);" onclick="showStep(1)">⇠ Буцах</button>
+            <div style="font-size: 24px;">🎻</div>
+        </div>
+    </div>
+
+    <div class="footer-text">Made for you with ❤️</div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        const audio = document.getElementById('bgMusic');
+
+        function showStep(stepNumber) {
+            audio.volume = 0.2; 
+            if(stepNumber === 1) audio.play().catch(() => {});
+
+            document.getElementById('mystery-box').style.display = 'none';
+            document.getElementById('card1').classList.remove('active');
+            document.getElementById('card2').classList.remove('active');
+
+            setTimeout(() => {
+                if(stepNumber === 1) {
+                    document.getElementById('card1').classList.add('active');
+                } else if(stepNumber === 2) {
+                    document.getElementById('card2').classList.add('active');
+                }
+            }, 50);
+        }
+
+        setInterval(() => {
+            const container = document.getElementById('heart-container');
+            const heart = document.createElement('div');
+            heart.classList.add('small-heart');
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }, 500);
+
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 50 },
+                "color": { "value": "#ffffff" },
+                "size": { "value": 2 },
+                "move": { "enable": true, "speed": 1, "direction": "top" }
+            }
+        });
+    </script>
+</body>
+</html>
